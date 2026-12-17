@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">How Mayfly Tabs works</title>
+  <desc id="desc">Four steps: open a page from a home screen shortcut or the search widget; Mayfly marks the tab temporary; leave Firefox and the tab closes about 10 seconds later; come back and only your own tabs are left.</desc>
+  <style>
+    .bg { fill: #f6f4fd; }
+    .phone { fill: #ffffff; stroke: #d8d3ea; stroke-width: 2; }
+    .screen-home { fill: url(#wall); }
+    .ink { fill: #1d1a2b; }
+    .muted { fill: #6b6680; }
+    .line { fill: #e7e4f0; }
+    .bar { fill: #f1eff7; }
+    .accent { fill: #6d4ae0; }
+    .accent-stroke { stroke: #6d4ae0; }
+    .white { fill: #ffffff; }
+    .step { font: 700 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .cap { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .tiny { font: 600 10px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .num { font: 700 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .arrow { stroke: #b7aee0; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Highlight each step in turn. */
+    .hl { fill: none; stroke: #6d4ae0; stroke-width: 3; opacity: 0; animation: hl 8s infinite; }
+    .hl.s2 { animation-delay: 2s; }
+    .hl.s3 { animation-delay: 4s; }
+    .hl.s4 { animation-delay: 6s; }
+    @keyframes hl { 0%, 24% { opacity: 1; } 27%, 100% { opacity: 0; } }
+
+    .tap { animation: tap 8s infinite; transform-origin: 85px 196px; }
+    @keyframes tap { 0% { opacity: 0.9; transform: scale(0.4); } 12% { opacity: 0; transform: scale(1.6); } 100% { opacity: 0; } }
+
+    .ring { stroke-dasharray: 126; animation: count 8s infinite; }
+    @keyframes count { 0%, 50% { stroke-dashoffset: 0; } 75%, 100% { stroke-dashoffset: 126; } }
+
+    .gone { animation: gone 8s infinite; }
+    @keyframes gone { 0%, 75% { opacity: 1; } 82%, 100% { opacity: 0.15; } }
+
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #17142a; }
+      .phone { fill: #221e38; stroke: #3a3458; }
+      .ink { fill: #f1eefb; }
+      .muted { fill: #a8a2c2; }
+      .line { fill: #352f52; }
+      .bar { fill: #2c2746; }
+      .arrow { stroke: #5c5390; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hl, .tap, .ring, .gone { animation: none; }
+      .hl { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cbbcff"/>
+      <stop offset="1" stop-color="#8f74ee"/>
+    </linearGradient>
+    <marker id="head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 L8 5 L1 9" class="arrow"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="440" rx="20"/>
+
+  <!-- ============ Step 1: home screen ============ -->
+  <g transform="translate(35 24)">
+    <rect class="phone" x="0" y="0" width="170" height="300" rx="22"/>
+    <rect class="screen-home" x="8" y="8" width="154" height="284" rx="16"/>
+    <!-- search widget -->
+    <rect class="white" x="20" y="34" width="130" height="28" rx="14" opacity="0.95"/>
+    <circle cx="36" cy="48" r="6" fill="none" stroke="#6b6680" stroke-width="2"/>
+    <path d="M40 52 L45 57" stroke="#6b6680" stroke-width="2" stroke-linecap="round"/>
+    <text class="tiny muted" x="52" y="52">Search</text>
+    <!-- app icons -->
+    <g opacity="0.85">
+      <rect class="white" x="26" y="100" width="28" height="28" rx="8" opacity="0.55"/>
+      <rect class="white" x="71" y="100" width="28" height="28" rx="8" opacity="0.55"/>
+      <rect class="white" x="116" y="100" width="28" height="28" rx="8" opacity="0.55"/>
+      <rect class="white" x="26" y="182" width="28" height="28" rx="8" opacity="0.55"/>
+      <rect class="white" x="26" y="232" width="28" height="28" rx="8" opacity="0.55"/>
+      <rect class="white" x="71" y="232" width="28" height="28" rx="8" opacity="0.55"/>
+      <rect class="white" x="116" y="232" width="28" height="28" rx="8" opacity="0.55"/>
+    </g>
+    <!-- the shortcut -->
+    <rect class="white" x="66" y="177" width="38" height="38" rx="10"/>
+    <text x="85" y="202" text-anchor="middle" style="font: 800 18px Georgia, serif" class="accent">N</text>
+    <text class="tiny white" x="85" y="228" text-anchor="middle">News</text>
+    <circle class="tap" cx="85" cy="196" r="22" fill="#ffffff" opacity="0"/>
+    <rect class="hl s1" x="-4" y="-4" width="178" height="308" rx="25"/>
+  </g>
+
+  <path class="arrow" d="M213 174 L251 174" marker-end="url(#head)"/>
+
+  <!-- ============ Step 2: reading, tab is temporary ============ -->
+  <g transform="translate(275 24)">
+    <rect class="phone" x="0" y="0" width="170" height="300" rx="22"/>
+    <!-- address bar -->
+    <rect class="bar" x="14" y="16" width="142" height="26" rx="13"/>
+    <text class="tiny muted" x="26" y="33">news.example</text>
+    <!-- article -->
+    <rect class="line" x="16" y="58" width="138" height="60" rx="8"/>
+    <rect class="ink" x="16" y="130" width="120" height="9" rx="4" opacity="0.85"/>
+    <rect class="ink" x="16" y="145" width="90" height="9" rx="4" opacity="0.85"/>
+    <rect class="line" x="16" y="166" width="138" height="6" rx="3"/>
+    <rect class="line" x="16" y="178" width="130" height="6" rx="3"/>
+    <rect class="line" x="16" y="190" width="138" height="6" rx="3"/>
+    <rect class="line" x="16" y="202" width="110" height="6" rx="3"/>
+    <rect class="line" x="16" y="214" width="134" height="6" rx="3"/>
+    <rect class="line" x="16" y="226" width="96" height="6" rx="3"/>
+    <!-- temporary badge -->
+    <rect class="accent" x="38" y="252" width="94" height="26" rx="13"/>
+    <path d="M52 265 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M52 262 L52 265 L54 267" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <text class="tiny white" x="62" y="269">Temporary</text>
+    <rect class="hl s2" x="-4" y="-4" width="178" height="308" rx="25"/>
+  </g>
+
+  <path class="arrow" d="M453 174 L491 174" marker-end="url(#head)"/>
+
+  <!-- ============ Step 3: left Firefox, countdown ============ -->
+  <g transform="translate(515 24)">
+    <rect class="phone" x="0" y="0" width="170" height="300" rx="22"/>
+    <rect class="screen-home" x="8" y="8" width="154" height="284" rx="16" opacity="0.55"/>
+    <!-- countdown -->
+    <circle cx="85" cy="130" r="34" class="white" opacity="0.95"/>
+    <circle cx="85" cy="130" r="20" fill="none" stroke="#e7e4f0" stroke-width="5"/>
+    <circle class="ring accent-stroke" cx="85" cy="130" r="20" fill="none" stroke-width="5" stroke-linecap="round" transform="rotate(-90 85 130)"/>
+    <text class="num ink" x="85" y="134" text-anchor="middle">10s</text>
+    <text class="tiny ink" x="85" y="190" text-anchor="middle">Firefox is in the</text>
+    <text class="tiny ink" x="85" y="204" text-anchor="middle">background</text>
+    <!-- home gesture bar -->
+    <rect class="white" x="60" y="276" width="50" height="4" rx="2" opacity="0.9"/>
+    <rect class="hl s3" x="-4" y="-4" width="178" height="308" rx="25"/>
+  </g>
+
+  <path class="arrow" d="M693 174 L731 174" marker-end="url(#head)"/>
+
+  <!-- ============ Step 4: tab list, only your tabs ============ -->
+  <g transform="translate(755 24)">
+    <rect class="phone" x="0" y="0" width="170" height="300" rx="22"/>
+    <text class="step ink" x="18" y="40" style="font-size:14px">Tabs</text>
+    <!-- your tabs -->
+    <rect class="bar" x="14" y="56" width="68" height="88" rx="10"/>
+    <rect class="line" x="20" y="64" width="56" height="44" rx="6"/>
+    <text class="tiny muted" x="20" y="128">Your tab</text>
+    <rect class="bar" x="88" y="56" width="68" height="88" rx="10"/>
+    <rect class="line" x="94" y="64" width="56" height="44" rx="6"/>
+    <text class="tiny muted" x="94" y="128">Your tab</text>
+    <rect class="bar" x="14" y="152" width="68" height="88" rx="10"/>
+    <rect class="line" x="20" y="160" width="56" height="44" rx="6"/>
+    <text class="tiny muted" x="20" y="224">Your tab</text>
+    <!-- the closed temporary tab -->
+    <g class="gone">
+      <rect x="88" y="152" width="68" height="88" rx="10" fill="none" stroke="#6d4ae0" stroke-width="2" stroke-dasharray="5 4"/>
+      <text class="tiny accent" x="122" y="224" text-anchor="middle">News</text>
+      <path d="M112 172 L132 192 M132 172 L112 192" stroke="#6d4ae0" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <rect class="hl s4" x="-4" y="-4" width="178" height="308" rx="25"/>
+  </g>
+
+  <!-- ============ Captions ============ -->
+  <g>
+    <circle class="accent" cx="52" cy="356" r="11"/>
+    <text class="num white" x="52" y="360" text-anchor="middle">1</text>
+    <text class="step ink" x="70" y="361">Open from outside</text>
+    <text class="cap muted" x="35" y="386">A home screen shortcut</text>
+    <text class="cap muted" x="35" y="404">or the search widget</text>
+
+    <circle class="accent" cx="292" cy="356" r="11"/>
+    <text class="num white" x="292" y="360" text-anchor="middle">2</text>
+    <text class="step ink" x="310" y="361">Read</text>
+    <text class="cap muted" x="275" y="386">Mayfly marks the tab</text>
+    <text class="cap muted" x="275" y="404">as temporary</text>
+
+    <circle class="accent" cx="532" cy="356" r="11"/>
+    <text class="num white" x="532" y="360" text-anchor="middle">3</text>
+    <text class="step ink" x="550" y="361">Leave Firefox</text>
+    <text class="cap muted" x="515" y="386">The tab closes about</text>
+    <text class="cap muted" x="515" y="404">10 seconds later</text>
+
+    <circle class="accent" cx="772" cy="356" r="11"/>
+    <text class="num white" x="772" y="360" text-anchor="middle">4</text>
+    <text class="step ink" x="790" y="361">Come back</text>
+    <text class="cap muted" x="755" y="386">Only the tabs you opened</text>
+    <text class="cap muted" x="755" y="404">inside Firefox are left</text>
+  </g>
+</svg>

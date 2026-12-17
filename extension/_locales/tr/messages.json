@@ -1,0 +1,123 @@
+{
+  "extDescription": {
+    "message": "Android'de Firefox için geçici sekmeler: ana ekran kısayollarından ya da arama widget'ından açılan sayfalar, çıktığında kendiliğinden kapanır."
+  },
+  "badgeTemporary": {
+    "message": "Geçici"
+  },
+  "badgeNormal": {
+    "message": "Normal"
+  },
+  "statusTemporary": {
+    "message": "Firefox'tan çıkınca ya da başka bir sekmeye geçince kapanır."
+  },
+  "statusNormal": {
+    "message": "Açık kalır. Firefox'tan çıkınca kapanmasını istersen geçici yapabilirsin."
+  },
+  "buttonKeep": {
+    "message": "Bu sekmeyi tut"
+  },
+  "buttonMakeTemporary": {
+    "message": "Bu sekmeyi geçici yap"
+  },
+  "reasonShortcut": {
+    "message": "Ana ekran kısayolundan ya da başka bir uygulamadan açıldı."
+  },
+  "reasonWidget": {
+    "message": "Widget'tan yapılmış bir arama gibi görünüyor."
+  },
+  "reasonAlwaysSite": {
+    "message": "Bu site \"Her zaman geçici\" listende."
+  },
+  "reasonOpenedFromTemporary": {
+    "message": "Geçici bir sekmeden açıldı."
+  },
+  "reasonManual": {
+    "message": "Sen geçici yaptın."
+  },
+  "optionsIntro": {
+    "message": "Hangi sekmelerin geçici olacağını seç. Firefox'un içinden açtığın sekmelere dokunulmaz."
+  },
+  "optShortcutsTitle": {
+    "message": "Ana ekran kısayolları"
+  },
+  "optShortcutsHint": {
+    "message": "Ana ekran kısayolundan açılan sayfalar (başka uygulamalardan açılan linkler Firefox'a aynı görünür)."
+  },
+  "optWidgetTitle": {
+    "message": "Arama widget'ı"
+  },
+  "optWidgetHint": {
+    "message": "Tahmine dayalı: Firefox arka plandan döndükten hemen sonra yeni sekmede yapılan arama. Firefox içinden açtığın bir sekme yanlışlıkla yakalanırsa \"Bu sekmeyi tut\"a dokun."
+  },
+  "alwaysTitle": {
+    "message": "Her zaman geçici"
+  },
+  "alwaysHint": {
+    "message": "Bu sitelerde açılan yeni sekmeler, nasıl açarsan aç, her zaman geçicidir."
+  },
+  "neverTitle": {
+    "message": "Asla geçici değil"
+  },
+  "neverHint": {
+    "message": "Mayfly Tabs bu siteleri hiçbir zaman kapatmaz."
+  },
+  "sitePlaceholder": {
+    "message": "ornek.com"
+  },
+  "addButton": {
+    "message": "Ekle"
+  },
+  "emptyList": {
+    "message": "Henüz site yok."
+  },
+  "removeSite": {
+    "message": "$SITE$ sitesini kaldır",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorInvalidSite": {
+    "message": "ornek.com gibi bir site yaz."
+  },
+  "howTitle": {
+    "message": "Nasıl çalışır"
+  },
+  "howClose": {
+    "message": "Geçici sekmeler, Firefox'tan çıktıktan yaklaşık 10 saniye sonra ya da başka bir sekmeye geçtiğin an kapanır."
+  },
+  "howTip": {
+    "message": "İpucu: aramaların her zaman geçici olsun istiyorsan, widget yerine arama motorun için (örneğin google.com) bir ana ekran kısayolu ekle ve onu kullan."
+  },
+  "privacyNote": {
+    "message": "Mayfly Tabs hiçbir veri toplamaz ve internete bağlanmaz. Ayarlar bu cihazda kalır."
+  },
+  "debugTitle": {
+    "message": "Sorun giderme"
+  },
+  "debugHint": {
+    "message": "Mayfly, verdiği kararların kısa bir kaydını bu cihazda tutar (sadece site adları, tam adresler yok). Bir şey çalışmazsa kaydı kopyalayıp GitHub'da bir sorun kaydına yapıştırabilirsin."
+  },
+  "debugCopy": {
+    "message": "Kaydı kopyala"
+  },
+  "debugClear": {
+    "message": "Kaydı temizle"
+  },
+  "debugCopied": {
+    "message": "$COUNT$ satır kopyalandı.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "debugCleared": {
+    "message": "Kayıt temizlendi."
+  },
+  "thisTab": {
+    "message": "Bu sekme"
+  }
+}

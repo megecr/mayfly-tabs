@@ -1,0 +1,123 @@
+{
+  "extDescription": {
+    "message": "Throwaway tabs for Firefox on Android: pages opened from home screen shortcuts or the search widget close themselves when you leave."
+  },
+  "badgeTemporary": {
+    "message": "Temporary"
+  },
+  "badgeNormal": {
+    "message": "Normal"
+  },
+  "statusTemporary": {
+    "message": "Closes when you leave Firefox or switch to another tab."
+  },
+  "statusNormal": {
+    "message": "Stays open. Make it temporary if you want it to close when you leave Firefox."
+  },
+  "buttonKeep": {
+    "message": "Keep this tab"
+  },
+  "buttonMakeTemporary": {
+    "message": "Make this tab temporary"
+  },
+  "reasonShortcut": {
+    "message": "Opened from a home screen shortcut or another app."
+  },
+  "reasonWidget": {
+    "message": "Looks like a search from the widget."
+  },
+  "reasonAlwaysSite": {
+    "message": "This site is on your always-temporary list."
+  },
+  "reasonOpenedFromTemporary": {
+    "message": "Opened from a temporary tab."
+  },
+  "reasonManual": {
+    "message": "You made it temporary."
+  },
+  "optionsIntro": {
+    "message": "Choose which tabs are temporary. Tabs you open inside Firefox stay as they are."
+  },
+  "optShortcutsTitle": {
+    "message": "Home screen shortcuts"
+  },
+  "optShortcutsHint": {
+    "message": "Pages opened from a home screen shortcut (links opened from other apps look the same to Firefox)."
+  },
+  "optWidgetTitle": {
+    "message": "Search widget"
+  },
+  "optWidgetHint": {
+    "message": "A best guess: a search in a new tab right after Firefox was in the background. If an in-app tab is caught by mistake, tap \"Keep this tab\"."
+  },
+  "alwaysTitle": {
+    "message": "Always temporary"
+  },
+  "alwaysHint": {
+    "message": "New tabs on these sites are always temporary, however you open them."
+  },
+  "neverTitle": {
+    "message": "Never temporary"
+  },
+  "neverHint": {
+    "message": "These sites are never closed by Mayfly Tabs."
+  },
+  "sitePlaceholder": {
+    "message": "example.com"
+  },
+  "addButton": {
+    "message": "Add"
+  },
+  "emptyList": {
+    "message": "No sites yet."
+  },
+  "removeSite": {
+    "message": "Remove $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorInvalidSite": {
+    "message": "Enter a site such as example.com."
+  },
+  "howTitle": {
+    "message": "How it works"
+  },
+  "howClose": {
+    "message": "Temporary tabs close about 10 seconds after you leave Firefox, or right away when you switch to another tab."
+  },
+  "howTip": {
+    "message": "Tip: for searches that are always temporary, add a home screen shortcut to your search engine (for example google.com) and use it instead of the widget."
+  },
+  "privacyNote": {
+    "message": "Mayfly Tabs collects no data and makes no network requests. Settings stay on this device."
+  },
+  "debugTitle": {
+    "message": "Troubleshooting"
+  },
+  "debugHint": {
+    "message": "Mayfly keeps a short log of its decisions on this device (site names only, no full addresses). If something does not work, copy it and paste it into a GitHub issue."
+  },
+  "debugCopy": {
+    "message": "Copy log"
+  },
+  "debugClear": {
+    "message": "Clear log"
+  },
+  "debugCopied": {
+    "message": "Copied $COUNT$ lines.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "debugCleared": {
+    "message": "Log cleared."
+  },
+  "thisTab": {
+    "message": "This tab"
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#6d4ae0"/>
+  <!-- wings -->
+  <path d="M30 30 C 20 14, 8 16, 10 26 C 12 33, 22 33, 30 31 Z" fill="#ffffff" fill-opacity="0.92"/>
+  <path d="M34 30 C 44 14, 56 16, 54 26 C 52 33, 42 33, 34 31 Z" fill="#ffffff" fill-opacity="0.92"/>
+  <!-- body -->
+  <path d="M32 24 C 35 24, 35 30, 34 36 C 33 44, 33 50, 32 54 C 31 50, 31 44, 30 36 C 29 30, 29 24, 32 24 Z" fill="#1d1340"/>
+  <!-- tail filaments -->
+  <path d="M32 53 L 26 61 M32 53 L 38 61" stroke="#1d1340" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

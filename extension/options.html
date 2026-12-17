@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mayfly Tabs</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <h1><img src="icons/icon.svg" alt="">Mayfly Tabs</h1>
+
+  <!-- Shown only when opened from the add-on menu on a web page. -->
+  <div class="card tab-status" id="status-card" hidden>
+    <div class="status-row">
+      <span class="muted" data-i18n="thisTab"></span>
+      <span id="badge" class="badge"></span>
+    </div>
+    <p id="status-text" class="muted"></p>
+    <button id="toggle" type="button" class="wide"></button>
+  </div>
+
+  <p class="muted" data-i18n="optionsIntro"></p>
+
+  <div class="card">
+    <label class="option">
+      <span class="text">
+        <span class="title" data-i18n="optShortcutsTitle"></span>
+        <span class="muted" data-i18n="optShortcutsHint"></span>
+      </span>
+      <input type="checkbox" class="switch" id="shortcuts">
+    </label>
+    <label class="option">
+      <span class="text">
+        <span class="title" data-i18n="optWidgetTitle"></span>
+        <span class="muted" data-i18n="optWidgetHint"></span>
+      </span>
+      <input type="checkbox" class="switch" id="widget">
+    </label>
+  </div>
+
+  <h2 data-i18n="alwaysTitle"></h2>
+  <p class="muted" data-i18n="alwaysHint"></p>
+  <form class="add-row" data-list="alwaysSites">
+    <input type="text" inputmode="url" autocapitalize="off" spellcheck="false" data-i18n-placeholder="sitePlaceholder" data-i18n-aria="sitePlaceholder">
+    <button type="submit" data-i18n="addButton"></button>
+  </form>
+  <p class="error" data-error="alwaysSites" role="alert"></p>
+  <ul class="sites" id="alwaysSites"></ul>
+
+  <h2 data-i18n="neverTitle"></h2>
+  <p class="muted" data-i18n="neverHint"></p>
+  <form class="add-row" data-list="neverSites">
+    <input type="text" inputmode="url" autocapitalize="off" spellcheck="false" data-i18n-placeholder="sitePlaceholder" data-i18n-aria="sitePlaceholder">
+    <button type="submit" data-i18n="addButton"></button>
+  </form>
+  <p class="error" data-error="neverSites" role="alert"></p>
+  <ul class="sites" id="neverSites"></ul>
+
+  <div class="card">
+    <p class="title" data-i18n="howTitle"></p>
+    <p class="muted" data-i18n="howClose"></p>
+    <p class="muted" data-i18n="howTip"></p>
+  </div>
+
+  <details class="card">
+    <summary class="title" data-i18n="debugTitle"></summary>
+    <p class="muted" data-i18n="debugHint"></p>
+    <div class="add-row">
+      <button type="button" id="debug-copy" class="primary" data-i18n="debugCopy"></button>
+      <button type="button" id="debug-clear" data-i18n="debugClear"></button>
+    </div>
+    <p id="debug-status" class="muted" role="status"></p>
+  </details>
+
+  <footer>
+    <p class="muted" data-i18n="privacyNote"></p>
+  </footer>
+
+  <script src="core.js"></script>
+  <script src="i18n.js"></script>
+  <script src="content.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

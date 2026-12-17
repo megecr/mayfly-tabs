@@ -102,9 +102,27 @@ browser.webNavigation.onCreatedNavigationTarget.addListener((d) => {
   log("nav-new-target", { sourceTabId: d.sourceTabId, tabId: d.tabId, url: redact(d.url) });
 });
 
+// After a page is hidden (Firefox may have gone to the background), check
+// whether this background script keeps running, so we know if Mayfly can
+// close tabs while Firefox is in the background.
+const ALIVE_CHECK_SECONDS = [2, 10, 30, 90];
+let aliveTimers = [];
+function scheduleAliveChecks(tabId) {
+  aliveTimers.forEach(clearTimeout);
+  const hiddenAt = Date.now();
+  aliveTimers = ALIVE_CHECK_SECONDS.map((sec) =>
+    setTimeout(() => {
+      log("alive-after-hidden", { tabId, sec, actualMs: Date.now() - hiddenAt });
+    }, sec * 1000)
+  );
+}
+
 browser.runtime.onMessage.addListener((msg, sender) => {
   if (!msg || typeof msg !== "object") return;
   if (msg.kind === "page" && sender.tab) {
+    if (msg.event === "visibility" && msg.visibility === "hidden") {
+      scheduleAliveChecks(sender.tab.id);
+    }
     log("page-" + String(msg.event), {
       tabId: sender.tab.id,
       visibility: msg.visibility,
@@ -113,5 +131,9 @@ browser.runtime.onMessage.addListener((msg, sender) => {
     });
   } else if (msg.kind === "note" && typeof msg.text === "string") {
     return log("note", { text: msg.text.slice(0, 200) });
+  } else if (msg.kind === "snapshot") {
+    return browser.tabs.query({}).then((tabs) =>
+      log("snapshot", { tabCount: tabs.length, tabs: tabs.map(tabSummary) })
+    );
   }
 });

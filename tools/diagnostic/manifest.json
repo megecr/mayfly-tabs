@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Mayfly Tabs - Diagnostic",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "description": "Test tool: records how Firefox reports new tabs (shortcut, widget, in-app) so Mayfly Tabs can tell them apart. Stores everything locally, sends nothing.",
   "browser_specific_settings": {
     "gecko": {

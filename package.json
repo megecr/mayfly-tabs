@@ -1,0 +1,11 @@
+{
+  "name": "mayfly-tabs",
+  "private": true,
+  "description": "Throwaway tabs for Firefox on Android",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "lint": "npx --yes web-ext lint --source-dir extension",
+    "build": "python tools/pack.py extension dist/mayfly-tabs.xpi"
+  }
+}

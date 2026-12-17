@@ -42,7 +42,7 @@ async function addNote(text) {
 
 async function copyLog() {
   const log = await render();
-  const header = `Mayfly Diagnostic 0.0.1 | ${navigator.userAgent}\n`;
+  const header = `Mayfly Diagnostic 0.0.3 | ${navigator.userAgent}\n`;
   const text = header + formatEntries(log);
   try {
     await navigator.clipboard.writeText(text);
@@ -61,6 +61,12 @@ async function copyLog() {
 for (const btn of document.querySelectorAll("button[data-note]")) {
   btn.addEventListener("click", () => addNote(btn.dataset.note));
 }
+
+document.getElementById("snapshot").addEventListener("click", async () => {
+  await browser.runtime.sendMessage({ kind: "snapshot" });
+  setStatus("Açık sekmeler loga yazıldı.");
+  await render();
+});
 
 document.getElementById("add-note").addEventListener("click", () => {
   const input = document.getElementById("note");
