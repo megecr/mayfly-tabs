@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mayfly Diagnostic</title>
+  <link rel="stylesheet" href="log.css">
+</head>
+<body>
+  <h1>Mayfly Diagnostic</h1>
+
+  <p class="hint">Bir teste başlamadan önce ilgili düğmeye bas, sonra testi yap.</p>
+  <div class="grid">
+    <button data-note="TEST: kısayoldan açıyorum">Kısayol</button>
+    <button data-note="TEST: widget ile arıyorum">Widget araması</button>
+    <button data-note="TEST: Firefox içinden yeni sekme">Firefox içinden</button>
+    <button data-note="TEST: Firefox'u kapatıp açıyorum">Kapat / aç</button>
+  </div>
+
+  <div class="row">
+    <input id="note" type="text" maxlength="200" placeholder="Kendi notun (isteğe bağlı)">
+    <button id="add-note">Ekle</button>
+  </div>
+
+  <div class="row">
+    <button id="copy" class="primary">Logu kopyala</button>
+    <button id="refresh">Yenile</button>
+    <button id="clear" class="danger">Temizle</button>
+  </div>
+  <p id="status" class="hint" role="status"></p>
+
+  <pre id="log"></pre>
+
+  <script src="log.js"></script>
+</body>
+</html>

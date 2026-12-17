@@ -1,0 +1,22 @@
+# Build output
+dist/
+web-ext-artifacts/
+*.xpi
+*.zip
+
+# Dependencies
+node_modules/
+
+# Secrets: never commit signing keys or local config
+.env
+.env.*
+*.pem
+*.key
+.web-extension-id
+.amo-upload-uuid
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
