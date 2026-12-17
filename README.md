@@ -6,7 +6,13 @@ Open a site from a home screen shortcut or search from the Firefox widget,
 read what you need, leave. Mayfly Tabs closes those tabs for you, so they
 don't pile up in your tab list. Tabs you open inside Firefox are left alone.
 
-![How Mayfly Tabs works: open a page from a shortcut or the search widget, the tab is marked temporary, leave Firefox and it closes about 10 seconds later, only your own tabs are left](docs/images/how-it-works.svg)
+```mermaid
+flowchart LR
+    A[Home screen shortcut<br>or search widget] --> B[Temporary tab]
+    B -- you leave Firefox --> C[Closed after ~10 s]
+    B -- you switch tabs --> C
+    D[Tab you open<br>inside Firefox] --> E[Stays open]
+```
 
 > Status: early version (0.1). Tested logic, not yet widely used. Feedback welcome in Issues.
 
